@@ -1,21 +1,25 @@
 /*
-* HelloApp - UC4
+* HelloApp - UC5
 *
 * @author Murali
-* @version 4.0
+* @version 5.0
 */
 
 public class HelloApp {
     public static void main(String[] args) {
-        String name = "World ";
+        String name = "World";
+
         StringBuilder nameBuilder = new StringBuilder();
-        for(int i=0; i<args.length; i++){
-            nameBuilder.append(args[i]);
-            if(i < args.length - 1){
+        boolean first = true;
+        for (String arg : args) {
+            if(!first){
                 nameBuilder.append(", ");
             }
-            name = nameBuilder.toString(); 
+            nameBuilder.append(arg);
+            first = false;
+            name = nameBuilder.toString();
         }
+
         System.out.println("Hello, " + name + "!");
     }
 }
